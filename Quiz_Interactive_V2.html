@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm Tương tác: Kế hoạch bài dạy & Thang đo</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f4f7f6; 
+            color: #333; 
+            line-height: 1.6; 
+            padding: 20px; 
+            max-width: 850px; 
+            margin: 0 auto; 
+        }
+        h1 { 
+            text-align: center; 
+            color: #2c3e50; 
+            border-bottom: 3px solid #3498db; 
+            padding-bottom: 15px; 
+            margin-bottom: 30px;
+        }
+        .question-card { 
+            background: #ffffff; 
+            border-radius: 8px; 
+            padding: 25px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05); 
+            border-left: 5px solid #bdc3c7;
+        }
+        .question-text { 
+            font-weight: bold; 
+            font-size: 1.15em; 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option { 
+            padding: 12px 15px; 
+            background: #f8f9fa; 
+            border: 2px solid #e9ecef; 
+            border-radius: 6px; 
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-size: 1em;
+        }
+        .option:hover:not(.disabled) {
+            background-color: #e2e6ea;
+            border-color: #dae0e5;
+        }
+        
+        /* Classes for correctness */
+        .option.correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724 !important;
+            font-weight: bold;
+        }
+        .option.incorrect {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24 !important;
+            text-decoration: line-through;
+        }
+        
+        /* Disable clicks after selection */
+        .option.disabled {
+            pointer-events: none;
+        }
+        
+        /* Explanation box (hidden by default) */
+        .explanation-box {
+            display: none;
+            margin-top: 15px; 
+            background: #e8f6e9; 
+            border-left: 4px solid #2ecc71; 
+            padding: 15px; 
+            border-radius: 4px; 
+            animation: fadeIn 0.5s;
+        }
+        .explanation-box strong {
+            color: #27ae60;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Bộ Câu Hỏi Trắc Nghiệm Ôn Tập Chuyên Môn</h1>
+    <p style="text-align: center; color: #555; margin-bottom: 30px;">
+        <em>Hãy nhấp vào đáp án bạn cho là đúng. Hệ thống sẽ tự động chấm điểm và hiện giải thích.</em>
+    </p>
+
+    <!-- Câu 1 -->
+    <div class="question-card">
+        <div class="question-text">Câu 1: Theo cả Mẫu Kế hoạch bài dạy của Hệ thống VASchools và Khung 5512 của Bộ GDĐT, mục tiêu bài học phải bao gồm 3 yếu tố cốt lõi nào?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Kiến thức, Năng lực, Kỹ năng thực hành.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">B. Kiến thức, Năng lực, Phẩm chất.</div>
+            <div class="option" onclick="checkAnswer(this, false)">C. Năng lực chung, Năng lực đặc thù, Thái độ.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Kiến thức, Thái độ, Kỹ năng.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: B</strong>
+            Giải thích: Cả hai biểu mẫu đều yêu cầu giáo viên phải xác định rõ 3 yếu tố phát triển cho học sinh là Kiến thức, Năng lực (chung & đặc thù) và Phẩm chất. Đây là trọng tâm của định hướng giáo dục phát triển phẩm chất và năng lực hiện hành.
+        </div>
+    </div>
+
+    <!-- Câu 2 -->
+    <div class="question-card">
+        <div class="question-text">Câu 2: Điểm khác biệt nổi bật về yêu cầu năng lực trong Mẫu giáo án của VASchools (phiên bản 1.0) so với Khung 5512 là gì?</div>
+        <div class="options-container">
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">A. Yêu cầu phân tích chi tiết Năng lực số theo Thông tư 02/2025.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. Loại bỏ yêu cầu về Năng lực chung.</div>
+            <div class="option" onclick="checkAnswer(this, false)">C. Gộp chung Năng lực đặc thù và Phẩm chất làm một.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Chỉ đánh giá Năng lực tự học của học sinh.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: A</strong>
+            Giải thích: Biểu mẫu của VASchools cụ thể hóa thêm mục "Năng lực số" bám sát theo Thông tư 02/2025 của Bộ GDĐT, trong khi Khung 5512 gộp chung vào các năng lực chung và đặc thù.
+        </div>
+    </div>
+
+    <!-- Câu 3 -->
+    <div class="question-card">
+        <div class="question-text">Câu 3: Trong phiếu đánh giá Kế hoạch bài dạy (giáo án) của VASchools, nội dung nào chiếm trọng số điểm cao nhất (60/100 điểm)?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Tính đúng đắn theo yêu cầu của Bộ.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. Viết đúng chuẩn SMART + BLOOM.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">C. Sản phẩm hoạt động (tiến trình, phương pháp, thời gian...).</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Kế hoạch dự phòng và dạy học phân hóa.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: C</strong>
+            Giải thích: Tiêu chí "Sản phẩm hoạt động" chiếm 60 điểm, bao gồm các tiêu chí nhỏ như giải quyết mục tiêu, phương pháp, tính logic, phân bổ thời gian và có kết luận hoạt động. Điều này cho thấy trường rất chú trọng vào kết quả thực tiễn mà học sinh tạo ra trong tiết học.
+        </div>
+    </div>
+
+    <!-- Câu 4 -->
+    <div class="question-card">
+        <div class="question-text">Câu 4: Khi đánh giá tiết dạy thực tế tại VASchools, để đạt xếp loại "Giỏi", tổng điểm tối thiểu giáo viên cần đạt là bao nhiêu?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. 70 điểm.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. 75 điểm.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">C. 80 điểm.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. 90 điểm.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: C</strong>
+            Giải thích: Theo phiếu đánh giá tiết dạy, để đạt loại Giỏi, giáo viên cần có tổng điểm từ 80 đến 100 điểm, kèm theo các điều kiện về mức chất lượng (A, B, C) ở các tiêu chí cụ thể.
+        </div>
+    </div>
+
+    <!-- Câu 5 -->
+    <div class="question-card">
+        <div class="question-text">Câu 5: Chữ "M" trong nguyên tắc thiết lập mục tiêu SMART đại diện cho yếu tố nào?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Meaningful (Có ý nghĩa).</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">B. Measurable (Đo lường được).</div>
+            <div class="option" onclick="checkAnswer(this, false)">C. Manageable (Dễ quản lý).</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Motivating (Tạo động lực).</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: B</strong>
+            Giải thích: Trong SMART, "M" là Measurable. Mục tiêu đo lường được nghĩa là phải gắn với các chỉ số, tỷ lệ % hoặc số lượng cụ thể (ví dụ: giải đúng 2/3 bài tập, nêu được ít nhất 3 ý nghĩa).
+        </div>
+    </div>
+
+    <!-- Câu 6 -->
+    <div class="question-card">
+        <div class="question-text">Câu 6: Theo Khung kế hoạch bài dạy 5512 của Bộ GDĐT, tiến trình học tập được chia thành 4 hoạt động cố định nào?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Mở đầu, Trình bày, Thảo luận, Kiểm tra.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. Giao nhiệm vụ, Thực hiện, Báo cáo, Kết luận.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">C. Mở đầu, Hình thành kiến thức mới, Luyện tập, Vận dụng.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Hoạt động 1, Hoạt động 2, Hoạt động 3, Hoạt động 4.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: C</strong>
+            Giải thích: Khung 5512 quy định 4 pha nhận thức rõ ràng: Xác định vấn đề (Mở đầu) -> Hình thành kiến thức -> Luyện tập -> Vận dụng. Trong khi đó, mẫu của VASchools gọi tên mở là "Hoạt động 1, 2, 3...".
+        </div>
+    </div>
+
+    <!-- Câu 7 -->
+    <div class="question-card">
+        <div class="question-text">Câu 7: Đâu là một động từ phù hợp cho mức độ "Phân tích" (Analyzing) theo thang đo nhận thức Bloom?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Ghi nhớ.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. Lập kế hoạch.</div>
+            <div class="option" onclick="checkAnswer(this, false)">C. Trình bày.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">D. So sánh, đối chiếu.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: D</strong>
+            Giải thích: "So sánh, đối chiếu" đòi hỏi học sinh phải chia nhỏ thông tin để tìm ra sự khác biệt/tương đồng, thuộc bậc Phân tích. "Ghi nhớ" là bậc Nhớ, "Trình bày" thường ở bậc Hiểu, và "Lập kế hoạch" thuộc bậc Sáng tạo.
+        </div>
+    </div>
+
+    <!-- Câu 8 -->
+    <div class="question-card">
+        <div class="question-text">Câu 8: Cả 2 mẫu giáo án (VASchools và 5512) đều yêu cầu quy trình 4 bước khi tổ chức 1 hoạt động học. Đó là những bước nào?</div>
+        <div class="options-container">
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">A. Chuyển giao nhiệm vụ - Thực hiện - Báo cáo - Đánh giá/Kết luận.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. Nêu câu hỏi - Học sinh trả lời - Thảo luận - Chấm điểm.</div>
+            <div class="option" onclick="checkAnswer(this, false)">C. Mở đầu - Hình thành kiến thức - Luyện tập - Vận dụng.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Chuẩn bị thiết bị - Chia nhóm - Thực hành - Nộp sản phẩm.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: A</strong>
+            Giải thích: Đây là 4 bước vi mô bắt buộc khi tổ chức bất kỳ một hoạt động học tập nào trên lớp để đảm bảo vai trò chủ động thuộc về người học.
+        </div>
+    </div>
+
+    <!-- Câu 9 -->
+    <div class="question-card">
+        <div class="question-text">Câu 9: Tiêu chí phụ để tính điểm cộng trong Phiếu đánh giá Kế hoạch bài dạy của VASchools là gì?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Sử dụng 100% thiết bị công nghệ hiện đại.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">B. Có phương án dự phòng và yếu tố dạy học phân hóa.</div>
+            <div class="option" onclick="checkAnswer(this, false)">C. Học sinh tham gia phát biểu sôi nổi.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Thiết kế giáo án song ngữ.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: B</strong>
+            Giải thích: Theo tiêu chí số 4 (có dấu sao) trong phiếu đánh giá Kế hoạch bài dạy của trường, việc chuẩn bị phương án dự phòng và dạy học phân hóa được tính là tiêu chí phụ để cộng điểm.
+        </div>
+    </div>
+
+    <!-- Câu 10 MỚI -->
+    <div class="question-card">
+        <div class="question-text">Câu 10: Trong Phiếu đánh giá tiết dạy (dự giờ) của VASchools, 4 nhóm nội dung chính được dùng để chấm điểm giáo viên là gì?</div>
+        <div class="options-container">
+            <div class="option" onclick="checkAnswer(this, false)">A. Mục tiêu; Thiết bị dạy học; Tiến trình dạy học; Kế hoạch dự phòng.</div>
+            <div class="option" onclick="checkAnswer(this, false)">B. Năng lực chung; Năng lực đặc thù; Năng lực số; Phẩm chất.</div>
+            <div class="option correct-ans" onclick="checkAnswer(this, true)">C. Tổ chức bài dạy theo KHBD; Phong cách sư phạm; Tương tác & hỗ trợ; Hiệu quả tổ chức hoạt động.</div>
+            <div class="option" onclick="checkAnswer(this, false)">D. Mở đầu; Hình thành kiến thức; Luyện tập; Vận dụng.</div>
+        </div>
+        <div class="explanation-box">
+            <strong>Đáp án đúng: C</strong>
+            Giải thích: Dựa theo Phiếu đánh giá tiết dạy của VASchools, các tiêu chí đánh giá tiết dạy (tổng 100 điểm) được chia thành 4 mảng chính: Tổ chức và thực hiện bài dạy theo KHBD (40đ), Phong cách sư phạm (20đ), Tương tác sư phạm và hỗ trợ học tập (20đ), và Hiệu quả tổ chức hoạt động học tập (20đ).
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Bản quyền thuộc về tài liệu nội bộ và các khung chuẩn giáo dục hiện hành.</p>
+    </div>
+
+    <script>
+        function checkAnswer(selectedElement, isCorrect) {
+            // Find the parent container of the options
+            const container = selectedElement.parentElement;
+            
+            // If already answered (disabled), do nothing
+            if (selectedElement.classList.contains('disabled')) return;
+
+            // Get all options in this specific question
+            const allOptions = container.querySelectorAll('.option');
+            
+            // Disable all options so user can't click again
+            allOptions.forEach(opt => {
+                opt.classList.add('disabled');
+            });
+
+            // Mark correct or incorrect
+            if (isCorrect) {
+                selectedElement.classList.add('correct');
+            } else {
+                selectedElement.classList.add('incorrect');
+                // Find the correct option and highlight it in green
+                const correctOption = container.querySelector('.correct-ans');
+                if (correctOption) {
+                    correctOption.classList.add('correct');
+                }
+            }
+
+            // Find the explanation box and show it
+            const questionCard = container.parentElement;
+            const explanationBox = questionCard.querySelector('.explanation-box');
+            if (explanationBox) {
+                explanationBox.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
